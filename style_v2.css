@@ -1,0 +1,1251 @@
+/* =========================================================
+   GLOBAL RESET & VARIABLES
+   ========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #000;
+    color: #fff;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+}
+
+:root {
+    --gold: #d4af37;
+    --gold-soft: rgba(212, 175, 55, 0.65);
+    --dark: #000000;
+    --card-bg: #0f0f0f;
+    --border-gold: rgba(212, 175, 55, 0.28);
+    --radius: 14px;
+}
+
+/* =========================================================
+   TOP NAV
+   ========================================================= */
+.top-nav {
+    width: 100%;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(12px);
+}
+
+.top-nav-inner {
+    max-width: 1300px;
+    margin: auto;
+    padding: 14px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo-img {
+    height: 60px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-link {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    opacity: 0.75;
+    transition: 0.2s;
+}
+
+.nav-link:hover {
+    opacity: 1;
+    color: var(--gold);
+}
+
+.nav-cta-btn {
+    background: var(--gold);
+    padding: 10px 22px;
+    border-radius: 999px;
+    color: #000;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.nav-cta-btn:hover {
+    transform: translateY(-2px);
+    background: #c19a32;
+}
+
+/* =========================================================
+   REUSABLE CLASSES
+   ========================================================= */
+.eyebrow {
+    font-size: 14px;
+    opacity: 0.75;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--gold);
+}
+
+.section-title {
+    font-size: 34px;
+    color: var(--gold);
+    margin-bottom: 14px;
+    line-height: 1.25;
+    text-shadow: 0 0 14px rgba(212,175,55,0.28);
+}
+
+.section-subtitle {
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0.75;
+    font-size: 17px;
+}
+
+.center {
+    text-align: center;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: #000;
+}
+
+.btn-primary:hover {
+    background: #c19a32;
+    transform: translateY(-3px);
+}
+
+.btn-ghost {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+.btn-ghost:hover {
+    background: var(--gold);
+    color: #000;
+    transform: translateY(-3px);
+}
+
+.btn-large {
+    padding: 16px 40px;
+    font-size: 20px;
+}
+
+/* =========================================================
+   HERO SECTION
+   ========================================================= */
+.hero-section {
+    padding: 100px 20px 70px;
+    width: 100%;
+    max-width: 1200px; /* more natural size */
+    margin: 0 auto;
+}
+
+
+.hero-inner {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.hero-copy {
+    flex: 1;
+}
+
+.hero-title {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.hero-subtitle {
+    opacity: 0.8;
+    margin-bottom: 30px;
+    max-width: 600px;
+}
+
+.hero-cta-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.trust-pill {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 999px;
+    font-size: 13px;
+    opacity: 0.75;
+    margin-right: 8px;
+}
+
+.hero-video-block {
+    flex: 1;
+}
+
+.hero-video-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-gold);
+    padding: 18px;
+    border-radius: 16px;
+    box-shadow: 0 0 18px rgba(212,175,55,0.1);
+}
+
+.hero-video-label {
+    font-size: 14px;
+    margin-bottom: 8px;
+    opacity: 0.85;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.label-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+}
+
+.hero-video {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.hero-video-caption {
+    margin-top: 10px;
+    opacity: 0.7;
+    font-size: 14px;
+}
+
+/* =========================================================
+   PROOF SECTION
+   ========================================================= */
+.proof-section {
+    padding: 90px 20px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.proof-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+
+.proof-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-gold);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: 0 0 22px rgba(212,175,55,0.12);
+    width: 100%;
+}
+
+
+/* =========================================================
+   INFINITE SLIDER SYSTEM
+   ========================================================= */
+
+.identity-slider-section, 
+.telegram-slider-section {
+    margin-top: 20px;
+}
+
+.scroll-wrapper {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    margin: 20px 0;
+    height: 120px;  /* controls slider height */
+}
+
+
+.scroll-row {
+    display: flex;
+    gap: 20px;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    white-space: nowrap;
+}
+
+/* FORCE ALL SLIDER IMAGES TO BE PERFECT 1:1 SQUARES */
+.identity-img,
+.proof-img {
+    width: 120px;      /* set the square size */
+    height: 120px;     /* SAME VALUE = 1:1 */
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 0 8px rgba(0,0,0,0.35);
+}
+
+
+.scroll-right-to-left {
+    animation-name: sliderRightToLeft;
+    animation-duration: 35s;
+}
+
+@keyframes sliderRightToLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.scroll-left-to-right {
+    animation-name: sliderLeftToRight;
+    animation-duration: 35s;
+}
+
+@keyframes sliderLeftToRight {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+}
+
+.fade-left::before,
+.fade-right::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 120px;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.fade-left::before {
+    left: 0;
+    background: linear-gradient(to right, #000 0%, transparent 100%);
+}
+
+.fade-right::after {
+    right: 0;
+    background: linear-gradient(to left, #000 0%, transparent 100%);
+}
+
+@media (max-width: 768px) {
+    .identity-img,
+    .proof-img {
+        height: 130px;
+        min-width: 180px;
+    }
+}
+
+.proof-list li {
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.telegram-icon {
+    width: 40px;
+    margin-right: 8px;
+}
+
+/* =========================================================
+   STORY SECTION
+   ========================================================= */
+.story-section {
+    padding: 90px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.story-text p {
+    margin-bottom: 18px;
+    opacity: 0.85;
+}
+
+/* =========================================================
+   OFFER SECTION
+   ========================================================= */
+.offer-section {
+    padding: 90px 20px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.offer-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.offer-card {
+    background: var(--card-bg);
+    padding: 28px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-gold);
+    box-shadow: 0 0 16px rgba(212,175,55,0.12);
+}
+
+.offer-title {
+    font-size: 20px;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.offer-bullets li {
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.offer-note {
+    margin-top: 12px;
+    opacity: 0.7;
+}
+
+.offer-cta-row {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* =========================================================
+   MENTORS SECTION
+   ========================================================= */
+.mentors-section {
+    padding: 90px 20px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.mentors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Always 3 columns */
+    gap: 35px;
+    max-width: 1300px;
+    margin: 40px auto 0 auto;
+}
+
+
+.mentor-card {
+    background: var(--card-bg);
+    padding: 22px;
+    border: 1px solid var(--border-gold);
+    max-width: 300px;          /* prevents giant cards */
+    margin: auto;
+    border-radius: var(--radius);
+    box-shadow: 0 0 16px rgba(212,175,55,0.12);
+    text-align: center;
+}
+
+/* Mentor Header Layout */
+.mentor-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+/* Circular Mentor Photos */
+.mentor-photo {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+    margin-bottom: 10px;
+}
+
+/* Text */
+.mentor-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 4px;
+}
+
+.mentor-role {
+    opacity: 0.75;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.mentor-tagline {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 12px;
+}
+
+/* Toggle Button */
+.mentor-toggle {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.mentor-toggle:hover {
+    background: var(--gold);
+    color: #000;
+}
+
+/* Hidden Details */
+.mentor-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    text-align: left;
+    margin-top: 12px;
+    padding: 0 6px;
+}
+
+.mentor-details.open {
+    padding-top: 12px;
+}
+
+.mentor-details p {
+    font-size: 14px;
+    opacity: 0.85;
+    margin-bottom: 10px;
+}
+
+.mentor-details ul {
+    padding-left: 16px;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.mentor-details li {
+    margin-bottom: 6px;
+}
+
+@media (max-width: 900px) {
+    .hero-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-video-block {
+        width: 100%;
+    }
+}
+/* FIX: Prevent sliders from stretching the grid */
+.identity-card .scroll-row,
+.telegram-card .scroll-row {
+    display: flex;
+    gap: 20px;
+    width: max-content; /* prevents stretching */
+}
+
+/* FIX: Make sure cards don’t expand wider than their grid column */
+.proof-card {
+    width: 100%;
+    overflow: hidden;
+}
+/* ========================================================= */
+/*           PRICING V2 – CLONED FROM V1 DESIGN               */
+/* ========================================================= */
+
+/* PAGE BACKGROUND */
+body.pricing-v2 {
+    background: #000 !important;
+}
+
+/* TITLE */
+.pricing-v2 #choose-path .section-title {
+    color: #d4af37 !important;
+    font-size: 32px !important;
+    margin-top: 20px !important;
+    margin-bottom: 40px !important;
+    text-align: center;
+}
+
+/* 3-COLUMN GRID FIX */
+.pricing-v2 #choose-path .choose-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 520px) !important; /* each card wider */
+    justify-content: center !important;
+    gap: 28px !important;
+    max-width: 1300px !important;
+    margin: 0 auto !important;
+    padding: 0 20px !important;
+}
+
+/* CARD STYLE – EXACT V1 LOOK */
+.pricing-v2 .choose-card {
+    background: rgba(24, 24, 24, 0.55) !important;
+    backdrop-filter: blur(14px) saturate(140%) !important;
+    border: 1px solid rgba(212,175,55,0.25) !important;
+    border-radius: 16px !important;
+    padding: 24px !important;
+    position: relative !important;
+    box-shadow: 0 0 25px rgba(212,175,55,0.15) !important;
+    color: white !important;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* LUXURY ANIMATED PRICING IMAGES */
+.pricing-v2 .pricing-image {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 20px auto;
+    border: 3px solid #d4af37;
+
+    /* Smooth animation setup */
+    transition:
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.6s ease,
+        filter 0.6s ease,
+        border 0.6s ease;
+}
+
+/* HOVER EFFECT — makes image bigger & glowing */
+.pricing-v2 .pricing-image:hover {
+    transform: scale(1.35) translateY(-6px);
+    filter: brightness(1.15) contrast(1.08);
+
+    /* Golden glow */
+    box-shadow:
+        0 0 45px rgba(212,175,55,0.55),
+        0 0 100px rgba(212,175,55,0.35),
+        0 12px 35px rgba(0,0,0,0.6);
+
+    border: 3px solid rgba(255,215,130,0.95);
+}
+
+
+/* MOST POPULAR GLOW */
+.pricing-v2 .popular-card {
+    border: 1px solid rgba(212,175,55,0.65) !important;
+    box-shadow: 0 0 35px rgba(212,175,55,0.45) !important;
+}
+
+/* BUTTON FIX */
+.pricing-v2 .btn-gold {
+    background: #d4af37 !important;
+    color: #000 !important;
+    padding: 12px 20px !important;
+    font-weight: 700 !important;
+    border-radius: 999px !important;
+    text-align: center !important;
+    margin-top: auto !important;
+}
+
+/* COUNTDOWN */
+.pricing-v2 .countdown-box {
+    text-align: center !important;
+    margin-top: 40px !important;
+    color: #d4af37 !important;
+    font-size: 20px !important;
+}
+
+.pricing-v2 .countdown-timer {
+    font-size: 24px !important;
+    color: #fff !important;
+}
+
+/* TRUST LINE */
+.pricing-v2 .trust-line {
+    margin-top: 40px !important;
+    text-align: center !important;
+    color: #d4af37 !important;
+    font-size: 22px !important;
+    opacity: 0.9;
+}
+/* ========================================================= */
+/*                    PREMIUM PRICING ANIMATIONS             */
+/* ========================================================= */
+
+/* Smooth fade-up */
+@keyframes premiumFadeUp {
+    0% { opacity: 0; transform: translateY(25px) scale(0.98); }
+    60% { opacity: 1; transform: translateY(-4px) scale(1.02); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Gold glow pulse */
+@keyframes goldGlowIn {
+    0% { box-shadow: 0 0 0 rgba(212,175,55,0); }
+    100% { box-shadow: 0 0 35px rgba(212,175,55,0.35); }
+}
+
+/* Premium particle float */
+@keyframes goldParticleFloat {
+    0% { transform: translateY(0) scale(1); opacity: 0.9; }
+    100% { transform: translateY(-80px) scale(0.5); opacity: 0; }
+}
+
+/* Premium shimmer for button */
+@keyframes premiumShimmer {
+    0% { left: -100%; }
+    100% { left: 150%; }
+}
+
+/* Apply premium animation to pricing cards */
+.pricing-v2 .choose-card {
+    animation: premiumFadeUp 0.9s ease forwards;
+    opacity: 0;
+}
+.pricing-v2 .choose-card:nth-child(1) { animation-delay: 0.15s; }
+.pricing-v2 .choose-card:nth-child(2) { animation-delay: 0.35s; }
+.pricing-v2 .choose-card:nth-child(3) { animation-delay: 0.55s; }
+
+/* Premium card hover */
+.pricing-v2 .choose-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 0 40px rgba(212,175,55,0.45) !important;
+}
+
+/* Gold dust particles */
+.pricing-v2 .choose-card .particle-container span,
+.pricing-v2 .choose-card .particle {
+    animation: goldParticleFloat 5s linear infinite !important;
+    opacity: 0.85;
+}
+
+/* Button glow + shimmer */
+.pricing-v2 .btn-gold {
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+/* PREMIUM BUTTON HOVER */
+.pricing-v2 .btn-gold {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+                box-shadow 0.35s ease,
+                background 0.35s ease;
+}
+
+.pricing-v2 .btn-gold:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px rgba(212,175,55,0.55),
+                0 0 55px rgba(212,175,55,0.35);
+    background: #e0bf4a !important;
+}
+.pricing-v2 .btn-gold::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform: skewX(-20deg);
+}
+.pricing-v2 .btn-gold:hover::after {
+    animation: premiumShimmer 0.9s ease forwards;
+}
+
+/* Gold background glow behind card */
+.pricing-v2 .choose-card::before {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    background: radial-gradient(circle, rgba(212,175,55,0.18), transparent 70%);
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+.pricing-v2 .choose-card:hover::before {
+    opacity: 1;
+}
+.flag {
+    width: 18px;
+    height: 18px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+.offer-bullets {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+/* Clean custom gold bullet */
+.offer-bullets li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 14px;
+    color: var(--gold);
+    opacity: 0.85;
+}
+
+/* Flag alignment fix */
+.flag {
+    width: 16px;
+    height: 16px;
+    vertical-align: -2px;
+    margin-left: 6px;
+}
+.offer-subheader {
+    color: var(--gold);
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+
+.offer-bullets li {
+    margin: 4px 0;
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.42;
+}
+.offer-bullets li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: 0px;
+    font-size: 14px;
+    color: var(--gold);
+    opacity: 0.85;
+}
+.mentor-line {
+    margin: 4px 0;
+    padding-left: 0;
+    font-size: 15px;
+}
+.flag {
+    width: 15px;
+    height: 15px;
+    vertical-align: -2px;
+    margin-left: 6px;
+}
+/* Smaller, tighter sublist under "Super Mentor" */
+.mentor-sublist li {
+    margin: 3px 0;
+    padding-left: 18px;
+}
+
+/* Clean bullets for ALL lists (Super Mentor + Specialist) */
+.offer-bullets li::before {
+    content: "•";
+    color: var(--gold);
+    font-size: 14px;
+    position: absolute;
+    left: 0;
+    top: 1px;
+}
+.package-subtitle {
+    font-size: 16px;
+    opacity: 0.85;
+    margin-top: -8px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.subtitle {
+    text-align: center;
+    font-size: 16px;
+    opacity: 0.8;
+    margin-top: -4px;
+    margin-bottom: 12px;
+}
+.flag {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    display: inline-block;
+    margin-left: 6px;
+    vertical-align: -3px;
+}
+/* ========================================= */
+/*  FIX PRICING CARD ALIGNMENT               */
+/* ========================================= */
+
+/* 1. Make all titles the same height */
+.pricing-v2 .choose-card h2 {
+    min-height: 58px;          /* keep all titles aligned */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* 2. Make subtitles consistent alignment */
+.pricing-v2 .choose-card .subtitle,
+.pricing-v2 .choose-card .package-subtitle {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* 3. Make all cards equal height */
+.pricing-v2 .choose-grid {
+    align-items: stretch !important;
+}
+
+/* 4. Make button stay at the bottom */
+.pricing-v2 .choose-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-v2 .choose-card ul:last-of-type {
+    flex-grow: 1;
+}
+.pricing-v2 #choose-path .choose-grid {
+    max-width: 1650px !important; /* wider boxes */
+}
+
+/* Align the "Includes:" heading across all cards */
+.pricing-v2 .card-header-block {
+    min-height: 160px; /* adjust slightly if needed */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-align: center;
+}
+.pricing-v2 .card-header-block {
+    min-height: 160px; /* adjust slightly if needed */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-align: center;
+}
+/* ========================================= */
+/*          LUXURY PRICING ENHANCEMENTS      */
+/* ========================================= */
+
+/* 1. Increase spacing between cards */
+.pricing-v2 #choose-path .choose-grid {
+    gap: 40px !important; /* wider spacing for premium feel */
+}
+
+/* Base styling for all pricing cards */
+.pricing-v2 .choose-card {
+    border-top: 3px solid rgba(212, 175, 55, 0.55) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Highlight the MOST POPULAR card (middle card) */
+.pricing-v2 .choose-card:nth-child(2) {
+    transform: scale(1.03); /* base scale */
+    z-index: 5;
+    border-top: 4px solid rgba(212, 175, 55, 0.85) !important;
+}
+
+/* Smooth, consistent hover effect for ALL cards */
+.pricing-v2 .choose-card:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 0 40px rgba(212,175,55,0.45) !important;
+}
+/* SIMPLE IMAGE ZOOM */
+.pricing-v2 .pricing-image {
+    transition: transform 0.3s ease;
+}
+
+.pricing-v2 .pricing-image:hover {
+    transform: scale(1.25);
+}
+/* ORIGINAL IMAGE ZOOM EFFECT FROM V1 */
+.pricing-v2 .pricing-image {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.45s ease,
+                border 0.45s ease;
+    transform-origin: center;
+}
+
+.pricing-v2 .pricing-image:hover {
+    transform: scale(1.18);
+    box-shadow: 0 0 28px rgba(212, 175, 55, 0.55),
+                0 0 60px rgba(212, 175, 55, 0.35);
+    border: 3px solid rgba(255, 215, 130, 0.95);
+    animation: premiumFloat 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes premiumFloat {
+    0% { transform: scale(1.18) translateY(0); }
+    100% { transform: scale(1.18) translateY(-6px); }
+}
+/* === FIX ZOOM OVERRIDE === */
+/* Forces profile images to use the V1 zoom animation */
+.pricing-image {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.45s ease,
+                border 0.45s ease !important;
+    transform-origin: center !important;
+}
+
+.pricing-image:hover {
+    transform: scale(1.18) translateY(-4px) !important;
+    box-shadow: 0 0 28px rgba(212,175,55,0.55),
+                0 0 60px rgba(212,175,55,0.35) !important;
+    border: 3px solid rgba(255,215,130,0.95) !important;
+    animation: premiumFloat 1.5s ease-in-out infinite alternate !important;
+}
+
+@keyframes premiumFloat {
+    0% { transform: scale(1.18) translateY(0); }
+    100% { transform: scale(1.18) translateY(-6px); }
+}
+/* ========================================= */
+/*  CLEAN PRICING IMAGE ZOOM (RESET)        */
+/* ========================================= */
+
+.pricing-image {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 20px;
+    border: 3px solid var(--gold);
+
+    /* smooth zoom */
+    transform-origin: center;
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+/* zoom on hover (and also when the card is hovered) */
+.pricing-image:hover,
+.choose-card:hover .pricing-image {
+    transform: scale(1.18);
+    box-shadow:
+        0 0 28px rgba(212, 175, 55, 0.55),
+        0 0 60px rgba(212, 175, 55, 0.35);
+    border-color: rgba(255, 215, 130, 0.95);
+}
+/* ========================================================= */
+/*  LUXURY BREATHING ZOOM ANIMATION FOR PRICING IMAGES       */
+/* ========================================================= */
+
+.pricing-image {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 20px;
+    border: 3px solid var(--gold);
+
+    transform-origin: center;
+    transition:
+        box-shadow 0.45s ease,
+        border-color 0.45s ease,
+        filter 0.45s ease;
+}
+
+/* Luxury zoom in → zoom out “breathing” effect */
+.pricing-image:hover,
+.choose-card:hover .pricing-image {
+    animation: luxBreath 2.3s ease-in-out infinite;
+    filter: brightness(1.12) contrast(1.07);
+
+    box-shadow:
+        0 0 32px rgba(212,175,55,0.55),
+        0 0 72px rgba(212,175,55,0.30);
+    border-color: rgba(255,215,130,0.95);
+}
+
+/* Smooth, elegant breathing zoom */
+@keyframes luxBreath {
+    0%   { transform: scale(1.18); }
+    50%  { transform: scale(1.26); }
+    100% { transform: scale(1.18); }
+}
+/* ========================================================= */
+/*  LUXURY PRICING TAGS — GOLD, CLEAN, PREMIUM               */
+/* ========================================================= */
+
+.lux-price {
+    text-align: center;
+    margin-bottom: 12px;
+    margin-top: 6px;
+}
+
+.lux-price-new {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--gold);
+    text-shadow: 0 0 12px rgba(212,175,55,0.35);
+    display: block;
+}
+
+.lux-price-old {
+    font-size: 18px;
+    opacity: 0.55;
+    text-decoration: line-through;
+    color: #fff;
+    display: block;
+    margin-top: -4px;
+}
+
+.lux-price-badge {
+    display: inline-block;
+    margin-top: 6px;
+    background: rgba(212,175,55,0.18);
+    color: var(--gold);
+    border: 1px solid rgba(212,175,55,0.35);
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+/* ========================================================= */
+/*  LUXURY SEATS DISPLAY (MENTORSHIP)                        */
+/* ========================================================= */
+
+.lux-seats {
+    text-align: center;
+    margin-top: 6px;
+}
+
+.lux-seats span {
+    display: inline-block;
+    background: rgba(212,175,55,0.18);
+    color: var(--gold);
+    border: 1px solid rgba(212,175,55,0.35);
+    padding: 5px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    animation: seatsPulse 2.5s infinite ease-in-out;
+}
+
+@keyframes seatsPulse {
+    0%   { transform: scale(1);   opacity: 0.85; }
+    50%  { transform: scale(1.04); opacity: 1; }
+    100% { transform: scale(1);   opacity: 0.85; }
+}
+/* Align all pricing card header sections evenly */
+.card-header-block {
+    min-height: 240px; /* adjust higher/lower if needed */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+/* ================================
+   CLEAN FLAG STYLE (20px premium)
+================================ */
+.flag {
+    width: 20px;
+    height: 20px;
+    object-fit: cover;
+    vertical-align: -3px;
+    margin-left: 6px;
+    border-radius: 4px; /* matches your reference screenshot */
+}
+/* =======================================================
+   YELLOW STYLE LISTS — EXACT MATCH TO OLD DESIGN
+======================================================= */
+
+/* Title / headings (Includes:, Does NOT Include:, etc.) */
+.choose-card h3 {
+    color: #d4af37; /* gold */
+    font-size: 17px;
+    margin-bottom: 8px;
+    margin-top: 8px;
+    font-weight: 700;
+}
+
+/* List items */
+.choose-card ul li {
+    list-style-type: disc; /* gold bullet */
+    margin-left: 18px;
+    margin-bottom: 6px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #fff;
+}
+
+/* Turn the bullet gold */
+.choose-card ul li::marker {
+    color: #d4af37;
+}
+
+/* Flag alignment + size */
+.flag {
+    width: 20px;
+    height: 20px;
+    object-fit: cover;
+    vertical-align: -3px;
+    margin-left: 6px;
+    border-radius: 4px; /* slight rounding, matches screenshot */
+}
+/* ======================================= */
+/*   MOBILE RESPONSIVE FIXES (IMPORTANT)   */
+/* ======================================= */
+
+@media (max-width: 768px) {
+
+    /* Make proof grid 1 column */
+    .proof-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* Make offer section 1 column */
+    .offer-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* Make mentors 1 column on mobile */
+    .mentors-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    /* Adjust hero section for phones */
+    .hero-title {
+        font-size: 32px;
+        text-align: center;
+    }
+
+    .hero-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-copy {
+        align-items: center;
+    }
+
+    /* Improve spacing for phone screens */
+    section {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}

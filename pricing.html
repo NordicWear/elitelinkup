@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elite LinkUp — Choose Your Path</title>
+
+    <!-- V1 Styling (works perfectly for pricing page) -->
+    <link rel="stylesheet" href="style_v2.css">
+
+
+
+    <!-- FIX GRID + SPACING + OVERFLOW -->
+    <style>
+        /* Force 3-card layout */
+        #choose-path .choose-grid {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 24px !important;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding-top: 20px;
+        }
+
+        /* Fix giant logo shrinking */
+        .logo {
+            max-height: 120px !important;
+        }
+
+        /* Fix spacing above title */
+        #choose-path {
+            padding-top: 10px !important;
+        }
+
+        /* Make cards match your screenshot perfectly */
+        .choose-card {
+            background: rgba(24, 24, 24, 0.55) !important;
+            border: 1px solid rgba(212,175,55,0.25) !important;
+            box-shadow: 0 0 25px rgba(212,175,55,0.15) !important;
+            border-radius: 16px !important;
+            padding: 24px !important;
+        }
+
+        /* Fix gold glow on most popular */
+        .popular-card {
+            border: 1px solid rgba(212,175,55,0.65) !important;
+            box-shadow: 0 0 35px rgba(212,175,55,0.35) !important;
+        }
+
+        /* Fix footer spacing */
+        h2.final-line {
+            margin-top: 40px;
+            text-align: center;
+            color: #d4af37;
+            font-size: 22px;
+            opacity: 0.9;
+        }
+
+        /* Fix countdown position */
+        .countdown-box {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body class="pricing-v2">
+
+
+    <!-- TOP LOGO -->
+    <header class="logo-header">
+        <img src="assets_v2/EliteLinkup.png" alt="Elite LinkUp Logo" class="logo">
+    </header>
+    <!-- PRICING TITLE -->
+    <section id="choose-path">
+        <h1 class="section-title">💼 Choose Your Path — Elite LinkUp</h1>
+
+        <div class="choose-grid">
+        <!-- STARTER PACK -->
+        <div class="choose-card fade-in">
+            <div class="particle-container"></div>
+
+            <div class="card-header-block">
+                <img src="assets_v2/mentors/Starter Pack.png" class="pricing-image">
+                <div class="lux-price">
+                    <span class="lux-price-new">$1,299.50</span>
+                    <span class="lux-price-old">$2,599</span>
+                    <span class="lux-price-badge">50% OFF</span>
+                </div>
+                <h2>Beginner Package</h2>
+                <p class="package-subtitle">Includes 7 Courses</p>
+            </div>
+
+            <h3>Included:</h3>
+            <ul>
+                <li>Rikhard's 50 Secrets of Success — Rikhard 
+                    <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1ee-1f1f8.png">
+                </li>
+                <li>Affiliate Elite — Aleks 
+                    <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1e8-1f1e6.png">
+                </li>
+                <li>E-Commerce PRO — Victor 
+                    <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1ec-1f1e7.png">
+                </li>
+                <li>The Faceless Creator — Ryan 
+                    <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1f3-1f1f1.png">
+                </li>
+                <li>Amazon PRO — Adrian 
+                    <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1e9-1f1ea.png">
+                </li>
+                <li>Copywriting PRO — Henrik 
+                    <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1f3-1f1f4.png">
+                </li>
+                <li>Agency Vanguard — Lukas 
+                    <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1f8-1f1ea.png">
+                </li>
+                <li>The Bull Masterclass — Gabriel 
+                    <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1fa-1f1f8.png">
+                </li>
+            </ul>
+
+            <h3>Does NOT include:</h3>
+            <ul>
+                <li>❌ High Ticket Sales — Marcus 
+                    <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1fa-1f1f8.png">
+                </li>
+                <li>❌ Rikhard's Networking Playbook — Rikhard 
+                    <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1ee-1f1f8.png">
+                </li>
+                <li>❌ Peak Focus Blueprint — Thomas 
+                    <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1ec-1f1e7.png">
+                </li>
+            </ul>
+
+            <button class="btn-gold">Join Now</button>
+        </div>
+            <!-- FULL ACCESS PACK -->
+            <div class="choose-card fade-in popular-card">
+                <div class="particle-container"></div>
+
+                <div class="card-header-block">
+                    <img src="assets_v2/mentors/Full Access Pack.png" class="pricing-image">
+                    <div class="lux-price">
+                        <span class="lux-price-new">$1,499.50</span>
+                        <span class="lux-price-old">$2,999</span>
+                        <span class="lux-price-badge">50% OFF</span>
+                    </div>
+                    <h2>Full Package</h2>
+                    <p class="package-subtitle">Includes 10 Courses plus Premium Add-Ons</p>
+                </div>
+
+                <h3>Includes:</h3>
+                <ul>
+                    <li>Rikhard's 50 Secrets of Success — Rikhard 
+                        <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1ee-1f1f8.png">
+                    </li>
+                    <li>Affiliate Elite — Aleks 
+                        <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1e8-1f1e6.png">
+                    </li>
+                    <li>E-Commerce PRO — Victor 
+                        <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1ec-1f1e7.png">
+                    </li>
+                    <li>The Faceless Creator — Ryan 
+                        <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1f3-1f1f1.png">
+                    </li>
+                    <li>Amazon PRO — Adrian 
+                        <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1e9-1f1ea.png">
+                    </li>
+                    <li>Copywriting PRO — Henrik 
+                        <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1f3-1f1f4.png">
+                    </li>
+                    <li>Agency Vanguard — Lukas 
+                        <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1f8-1f1ea.png">
+                    </li>
+                    <li>The Bull Masterclass — Gabriel 
+                        <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1fa-1f1f8.png">
+                    </li>
+                </ul>
+
+                <h3>Premium Add-Ons Included:</h3>
+                <ul>
+                    <li>✅ High Ticket Sales — Marcus 
+                        <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1fa-1f1f8.png">
+                    </li>
+                    <li>✅ Rikhard's Networking Playbook — Rikhard 
+                        <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1ee-1f1f8.png">
+                    </li>
+                    <li>✅ Peak Focus Blueprint — Thomas 
+                        <img class="flag" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/1f1ec-1f1e7.png">
+                    </li>
+                </ul>
+
+                <button class="btn-gold">⭐ MOST POPULAR — Join Now</button>
+            </div>
+
+            <!-- MENTORSHIP -->
+            <div class="choose-card fade-in">
+            <div class="particle-container"></div>
+
+            <div class="card-header-block">
+                <img src="assets_v2/mentors/Full Mentorship.png" class="pricing-image">
+
+                <div class="lux-price">
+                    <span class="lux-price-new">$9,999</span>
+                </div>
+
+                <div class="lux-seats">
+                    <span id="seats-left">15 / 20 — 5 spots left</span>
+                </div>
+
+                <h2>Full Mentorship With Rikhard</h2>
+                <p class="subtitle">Includes full guidance, direct support, and access to Rikhard's private resources</p>
+            </div>
+
+
+            <h3>Includes:</h3>
+            <ul>
+                <li>Personalized step-by-step guidance to build and scale your business</li>
+                <li>Full access to Rikhard's private millionaire-level resources & strategies</li>
+                <li>Direct personal contact with Rikhard for fast support & real shortcuts</li>
+                <li>Weekly 1-on-1 strategy calls to review progress & fix bottlenecks</li>
+                <li>Custom business plan tailored around your goals</li>
+                <li>Exclusive inner-circle insights and advanced methods</li>
+            </ul>
+
+            <button class="btn-gold">Apply Now</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown-box">
+        🔥 50% OFF — Offer Ends In:
+        <div id="countdown" class="countdown-timer">Loading...</div>
+    </div>
+
+    <h2 class="final-line">
+        Join 10,000+ members already transforming their lives
+    </h2>
+
+    <!-- Countdown Script -->
+    <script>
+        function startCountdown() {
+            const cycleDays = 14;
+            const now = new Date();
+            const cycleStart = new Date("2024-01-01"); 
+            const ms = 86400000;
+
+            const elapsed = Math.floor((now - cycleStart) / ms);
+            const daysIntoCycle = elapsed % cycleDays;
+            const next = new Date(now.getTime() + ((cycleDays - daysIntoCycle) * ms));
+
+            function update() {
+                const diff = next - new Date();
+                if (diff <= 0) return startCountdown();
+
+                const d = Math.floor(diff / (1000*60*60*24));
+                const h = Math.floor((diff / (1000*60*60)) % 24);
+                const m = Math.floor((diff / (1000*60)) % 60);
+                const s = Math.floor((diff / 1000) % 60);
+
+                document.getElementById("countdown").textContent =
+                    `${d}d : ${h}h : ${m}m : ${s}s`;
+            }
+
+            setInterval(update, 1000);
+            update();
+        }
+
+        startCountdown();
+    </script>
+
+</body>
+</html>
